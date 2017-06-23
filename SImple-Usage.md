@@ -2,7 +2,7 @@
 
 ## Application configuration
 
-Place `React.yml` into the website root folder:
+Place `React.yml` into the root folder of your DNN website:
 
 ```YAML
 javascript-engine:
