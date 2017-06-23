@@ -1,6 +1,6 @@
 *DRAFT*
 
-## Module configuration
+## Module runtime configuration
 
 ```C#
 // ReactConfig.cs
