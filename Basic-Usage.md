@@ -1,16 +1,5 @@
 *DRAFT*
 
-## Application configuration
-
-Place `React.yml` into the root folder of your DNN website:
-
-```YAML
-javascript-engine:
-  engine-name: JurassicJsEngine # JintJsEngine, MsieJsEngine, etc.
-  start-engines: 10
-  max-engines: 25
-```
-
 ## Module configuration
 
 ```C#
@@ -38,7 +27,7 @@ namespace YourModule.React
 }
 ```
 
-## Simple usage in MVC
+## Basic usage in MVC
 
 ```C#
 @inherits DotNetNuke.Web.Mvc.Framework.DnnWebViewPage<MiniGalleryViewModel>
@@ -59,7 +48,7 @@ namespace YourModule.React
 })
 ```
 
-## Simple usage in WebForms
+## Basic usage in WebForms
 
 ```XML
 <%@ Register TagPrefix="dnn" TagName="JavaScriptLibraryInclude" Src="~/admin/Skins/JavaScriptLibraryInclude.ascx" %>
@@ -70,6 +59,6 @@ namespace YourModule.React
 <dnn:JavaScriptLibraryInclude runat="server" Name="ReactDOM" />
 <dnn:DnnJsInclude runat="server" FilePath="~/DesktopModules/MVC/YourModule/js/lib/Hello.js" />
 
-<%= ReactRenderer.ReactWithInit ("Hello", new { name = "John Doe" }) %>
+<%= DnnReact.ReactWithInit ("Hello", new { name = "John Doe" }) %>
 ```
 
