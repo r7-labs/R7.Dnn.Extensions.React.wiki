@@ -18,8 +18,7 @@ namespace YourModule.React
         {
             DnnReact.AddScriptsWithoutTransform (
                 "~/DesktopModules/MVC/YourModule/js/lib/bundle.js"
-                "~/DesktopModules/MVC/YourModule/js/lib/Component1.js",
-                "~/DesktopModules/MVC/YourModule/js/lib/Component2.js"
+                "~/DesktopModules/MVC/YourModule/js/lib/Hello.js"
             );
         }
     }
