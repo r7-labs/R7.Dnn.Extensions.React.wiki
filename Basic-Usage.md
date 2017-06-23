@@ -2,8 +2,7 @@
 
 ## Module configuration
 
-Add `ReactConfig.cs` to your project, which use WebActivator to call its `Configure()` method on application start.
-Specify required scripts using `AddScriptsWithoutTransform()` method. Note that scripts should be already compiled from .jsx to .js and optionally bundled.
+Add `ReactConfig.cs` file to your project, which use WebActivator to call the `Configure()` method on application start. Specify required scripts using `AddScriptsWithoutTransform()` method. Note that scripts should be already compiled from .jsx to .js and optionally bundled.
 
 ```C#
 using R7.Dnn.Extensions.React;
