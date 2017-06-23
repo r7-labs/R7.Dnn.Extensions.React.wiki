@@ -1,6 +1,17 @@
 *DRAFT*
 
-## Configuration
+## Application configuration
+
+Place `React.yml` into the website root folder:
+
+```YAML
+javascript-engine:
+  engine-name: JurassicJsEngine # JintJsEngine, MsieJsEngine, etc.
+  start-engines: 10
+  max-engines: 25
+```
+
+## Module configuration
 
 ```C#
 // ReactConfig.cs
@@ -16,8 +27,6 @@ namespace YourModule.React
     {
         public static void Configure ()
         {
-            DnnReact.ConfigureOnce ();
-
             DnnReact.AddScriptWithoutTransform ("~/DesktopModules/MVC/YourModule/js/lib/bundle.js");
 
             DnnReact.AddScriptsWithoutTransform (
@@ -52,7 +61,7 @@ namespace YourModule.React
 
 ## Simple usage in WebForms
 
-```C#
+```XML
 <%@ Register TagPrefix="dnn" TagName="JavaScriptLibraryInclude" Src="~/admin/Skins/JavaScriptLibraryInclude.ascx" %>
 <%@ Register TagPrefix="dnn" Namespace="DotNetNuke.Web.Client.ClientResourceManagement" Assembly="DotNetNuke.Web.Client" %>
 <%@ Import Namespace="R7.Dnn.Extensions.React" %>
