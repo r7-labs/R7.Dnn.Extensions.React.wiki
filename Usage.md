@@ -34,13 +34,9 @@ namespace YourModule.React
 ```C#
 @inherits DotNetNuke.Web.Mvc.Framework.DnnWebViewPage<MiniGalleryViewModel>
 
-@using System.Collections.Generic
 @using DotNetNuke.Web.Mvc.Helpers
 @using DotNetNuke.Web.Client.ClientResourceManagement
-@using DotNetNuke.Framework
 @using DotNetNuke.Framework.JavaScriptLibraries
-@using DotNetNuke.Common
-@using DotNetNuke.Common.Utilities
 @using R7.Dnn.Extensions.React
 
 @{
