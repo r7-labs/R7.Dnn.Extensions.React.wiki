@@ -1,10 +1,11 @@
 *DRAFT*
 
-## Module runtime configuration
+## Module configuration
+
+Add `ReactConfig.cs` to your project, which use WebActivator to call its `Configure()` method on application start.
+Specify required scripts using `AddScriptsWithoutTransform()` method. Note that scripts should be already compiled from .jsx to .js and optionally bundled.
 
 ```C#
-// ReactConfig.cs
-
 using R7.Dnn.Extensions.React;
 using WebActivatorEx;
 
@@ -16,9 +17,8 @@ namespace YourModule.React
     {
         public static void Configure ()
         {
-            DnnReact.AddScriptWithoutTransform ("~/DesktopModules/MVC/YourModule/js/lib/bundle.js");
-
             DnnReact.AddScriptsWithoutTransform (
+                "~/DesktopModules/MVC/YourModule/js/lib/bundle.js"
                 "~/DesktopModules/MVC/YourModule/js/lib/Component1.js",
                 "~/DesktopModules/MVC/YourModule/js/lib/Component2.js"
             );
@@ -27,7 +27,14 @@ namespace YourModule.React
 }
 ```
 
-## Basic usage in MVC
+## Basic usage
+
+To use server-side rendered React components in your views/controls you should provide React and ReactDOM scripts.
+In following samples they referenced as DNN JavaScript Libraries, provided by [R7.Dnn.JavaScriptLibraries](https://github.com/roman-yagodin/R7.Dnn.JavaScriptLibraries/releases) project. 
+
+### MVC
+
+Use `ReactWithInit()` extension method for DnnHelper to render React component code along with initialization script. 
 
 ```C#
 @inherits DotNetNuke.Web.Mvc.Framework.DnnWebViewPage<MiniGalleryViewModel>
@@ -40,7 +47,8 @@ namespace YourModule.React
 @{
     JavaScript.RequestRegistration ("React");
     JavaScript.RequestRegistration ("ReactDOM");
-    ClientResourceManager.RegisterScript (Dnn.DnnPage, "~/DesktopModules/MVC/YourModule/js/lib/Hello.js");
+    ClientResourceManager.RegisterScript (Dnn.DnnPage,
+        "~/DesktopModules/MVC/YourModule/js/lib/Hello.js");
 }
 
 @Dnn.ReactWithInit("Hello", new {
@@ -48,7 +56,9 @@ namespace YourModule.React
 })
 ```
 
-## Basic usage in WebForms
+### WebForms
+
+Use `DnnReact.ReactWithInit()` to render React component code along with initialization script.
 
 ```XML
 <%@ Register TagPrefix="dnn" TagName="JavaScriptLibraryInclude" Src="~/admin/Skins/JavaScriptLibraryInclude.ascx" %>
